@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting started with RSDC</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting started with RSDC</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(RSDC)</span></code></pre></div>
+<p>This vignette walks through the package API: estimating the three
+model variants, using the standard S3 methods on a fitted object,
+comparing models with <code>AIC</code>/<code>BIC</code>, forecasting,
+and simulating. To keep the build fast we use a small simulated data set
+and a reduced optimizer budget via <code>control</code>; in real use,
+keep the defaults.</p>
+<div id="a-fitted-object-is-an-rsdc_fit" class="section level2">
+<h2>A fitted object is an <code>&quot;rsdc_fit&quot;</code></h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>n  <span class="ot">&lt;-</span> <span class="dv">300</span><span class="dt">L</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>X  <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">intercept =</span> <span class="dv">1</span>, <span class="at">z =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(<span class="fu">seq_len</span>(n))))   <span class="co"># include an intercept</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="fl">1.5</span>, <span class="sc">-</span><span class="fl">0.6</span>),     <span class="co"># regime 1 (logistic stay-prob coefficients)</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>              <span class="fu">c</span>(<span class="fl">1.0</span>,  <span class="fl">0.2</span>))     <span class="co"># regime 2</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>rho  <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fl">0.2</span>, <span class="fl">0.8</span>)         <span class="co"># K = 2 -&gt; one correlation per regime</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>Sig  <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="fu">c</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="dv">1</span>), <span class="dv">2</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>                <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="dv">1</span>), <span class="dv">2</span>)), <span class="at">dim =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>sim  <span class="ot">&lt;-</span> <span class="fu">rsdc_simulate</span>(<span class="at">n =</span> n, <span class="at">X =</span> X, <span class="at">beta =</span> beta, <span class="at">mu =</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>),</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>                      <span class="at">sigma =</span> Sig, <span class="at">N =</span> <span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">42</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">scale</span>(sim<span class="sc">$</span>observations)    <span class="co"># treated as unit-variance standardized residuals</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>ctrl <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">itermax =</span> <span class="dv">30</span>, <span class="at">NP =</span> <span class="dv">40</span>, <span class="at">seed =</span> <span class="dv">1</span>)   <span class="co"># small budget for the vignette</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">rsdc_estimate</span>(<span class="st">&quot;tvtp&quot;</span>, <span class="at">residuals =</span> y, <span class="at">N =</span> <span class="dv">2</span>, <span class="at">X =</span> X, <span class="at">control =</span> ctrl)</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="fu">class</span>(fit)</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; [1] &quot;rsdc_fit&quot;</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>fit</span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt; RSDC fit: method = &quot;tvtp&quot;, N = 2 regime(s), K = 2 series, T = 300</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt; Call: rsdc_estimate(method = &quot;tvtp&quot;, residuals = y, N = 2, X = X, control = ctrl)</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt; logLik = -827.126   npar = 6   AIC = 1666.25   BIC = 1688.47</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; Regime correlations (rows = regimes, ascending mean):</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;        [,1]</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; [1,] 0.2793</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt; [2,] 0.8696</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; Transition matrix (evaluated at the in-sample covariate means):</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt;       [,1]   [,2]</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt; [1,] 1e+00 0.0000</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt; [2,] 2e-04 0.9998</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; Optimiser convergence code: 0 (0 = converged)</span></span></code></pre></div>
+</div>
+<div id="standard-methods" class="section level2">
+<h2>Standard methods</h2>
+<p><code>AIC()</code> / <code>BIC()</code> work directly because
+<code>logLik()</code> carries <code>df</code> and <code>nobs</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">logLik</span>(fit)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; &#39;log Lik.&#39; -827.1 (df=6)</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">AIC =</span> <span class="fu">AIC</span>(fit), <span class="at">BIC =</span> <span class="fu">BIC</span>(fit), <span class="at">nobs =</span> <span class="fu">nobs</span>(fit))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;  AIC  BIC nobs </span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; 1666 1688  300</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">coef</span>(fit)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;   b[g1,x1]   b[g1,x2]   b[g2,x1]   b[g2,x2] rho[g1,12] rho[g2,12] </span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;    10.0000    -4.7439     8.6512     4.7218     0.2793     0.8696</span></span></code></pre></div>
+<p><code>summary()</code> reports a coefficient table with standard
+errors (from the observed information at the MLE), and
+<code>confint()</code> gives Wald intervals:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; RSDC fit summary: method = &quot;tvtp&quot;, N = 2, K = 2, T = 300</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; logLik = -827.126   npar = 6   AIC = 1666.25   BIC = 1688.47</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;            Estimate Std. Error z value Pr(&gt;|z|)    </span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; b[g1,x1]   10.00000    5.82622   1.716   0.0861 .  </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; b[g1,x2]   -4.74391    4.36728  -1.086   0.2774    </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; b[g2,x1]    8.65120         NA      NA       NA    </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; b[g2,x2]    4.72180         NA      NA       NA    </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; rho[g1,12]  0.27931    0.05337   5.234 1.66e-07 ***</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; rho[g2,12]  0.86956    0.04686  18.557  &lt; 2e-16 ***</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; Transition probabilities at the in-sample covariate means (delta-method SE):</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;    entry  estimate        se</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; 1 p[1,1] 0.9999546 0.0002645</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; 2 p[1,2] 0.0000454 0.0002645</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 3 p[2,1] 0.0001749        NA</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; 4 p[2,2] 0.9998251        NA</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; Regime diagnostics at the in-sample covariate means (stay prob., expected duration, ergodic prob.):</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt;   regime stay_prob exp_duration ergodic_prob</span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; 1      1    1.0000        22027       0.7939</span></span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co">#&gt; 2      2    0.9998         5718       0.2061</span></span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co"># Standard errors are unavailable when the optimum sits on the feasible</span></span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a><span class="co"># boundary, so guard the interval call rather than assume it succeeds.</span></span>
+<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(fit<span class="sc">$</span>vcov)) <span class="fu">head</span>(<span class="fu">confint</span>(fit))</span>
+<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a><span class="co">#&gt;                2.5%   97.5%</span></span>
+<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a><span class="co">#&gt; b[g1,x1]    -1.4192 21.4192</span></span>
+<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a><span class="co">#&gt; b[g1,x2]   -13.3036  3.8158</span></span>
+<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a><span class="co">#&gt; b[g2,x1]         NA      NA</span></span>
+<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a><span class="co">#&gt; b[g2,x2]         NA      NA</span></span>
+<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a><span class="co">#&gt; rho[g1,12]   0.1747  0.3839</span></span>
+<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a><span class="co">#&gt; rho[g2,12]   0.7777  0.9614</span></span></code></pre></div>
+</div>
+<div id="model-comparison" class="section level2">
+<h2>Model comparison</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>fit_const <span class="ot">&lt;-</span> <span class="fu">rsdc_estimate</span>(<span class="st">&quot;const&quot;</span>, <span class="at">residuals =</span> y, <span class="at">control =</span> ctrl)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>fit_noX   <span class="ot">&lt;-</span> <span class="fu">rsdc_estimate</span>(<span class="st">&quot;noX&quot;</span>,   <span class="at">residuals =</span> y, <span class="at">N =</span> <span class="dv">2</span>, <span class="at">control =</span> ctrl)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;const&quot;</span>, <span class="st">&quot;noX(N=2)&quot;</span>, <span class="st">&quot;tvtp(N=2)&quot;</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">AIC   =</span> <span class="fu">c</span>(<span class="fu">AIC</span>(fit_const), <span class="fu">AIC</span>(fit_noX), <span class="fu">AIC</span>(fit)),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">BIC   =</span> <span class="fu">c</span>(<span class="fu">BIC</span>(fit_const), <span class="fu">BIC</span>(fit_noX), <span class="fu">BIC</span>(fit))</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;       model  AIC  BIC</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 1     const 1671 1675</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 2  noX(N=2) 1667 1682</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 3 tvtp(N=2) 1666 1688</span></span></code></pre></div>
+</div>
+<div id="forecasting-and-simulation" class="section level2">
+<h2>Forecasting and simulation</h2>
+<p><code>predict()</code> wraps <code>rsdc_forecast()</code>; supply the
+conditional volatilities:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>sigma_mat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span>, n, <span class="dv">2</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>)))   <span class="co"># unit vols here</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, <span class="at">residuals =</span> y, <span class="at">sigma_matrix =</span> sigma_mat,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>              <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>), <span class="at">X =</span> X)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">str</span>(fc<span class="sc">$</span>predicted_correlations)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;  num [1:300, 1] 0.673 0.555 0.396 0.281 0.279 ...</span></span></code></pre></div>
+<p><code>simulate()</code> draws a new path from the fitted model (here,
+TVTP given <code>X</code>):</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>sim2 <span class="ot">&lt;-</span> <span class="fu">simulate</span>(fit, <span class="at">X =</span> X, <span class="at">seed =</span> <span class="dv">7</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">table</span>(sim2<span class="sc">$</span>states)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;   1   2 </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 274  26</span></span></code></pre></div>
+</div>
+<div id="genuine-out-of-sample-forecasts" class="section level2">
+<h2>Genuine out-of-sample forecasts</h2>
+<p>For a look-ahead-free forecast, set
+<code>out_of_sample = TRUE</code>: the filter is run on the first 70% of
+the sample, its terminal state initializes the held-out run, and the
+out-of-sample correlations are weighted by <strong>filtered</strong>
+(not smoothed) probabilities so no future information leaks in.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>fc_oos <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, <span class="at">residuals =</span> y, <span class="at">sigma_matrix =</span> sigma_mat,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                  <span class="at">value_cols =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>), <span class="at">X =</span> X, <span class="at">out_of_sample =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">nrow</span>(fc_oos<span class="sc">$</span>predicted_correlations)   <span class="co"># length of the 30% hold-out</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; [1] 90</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>fc_oos<span class="sc">$</span>BIC                            <span class="co"># out-of-sample predictive score</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; [1] 1686</span></span></code></pre></div>
+</div>
+<div id="uncertainty-decoding-multi-step-forecasts-and-tidy-output" class="section level2">
+<h2>Uncertainty, decoding, multi-step forecasts, and tidy output</h2>
+<p>The following tools were added in version 1.5-0.</p>
+<p><strong>Multi-start estimation.</strong>
+<code>control$n_starts</code> repeats the global + local search from
+several seeds and keeps the highest-likelihood fit, storing each start’s
+log-likelihood. Because <code>DEoptim</code> is a <em>stochastic</em>
+global search whose result depends on the seed, this is primarily a
+stability/reproducibility diagnostic (do the seeds agree?) rather than a
+replacement for the global search:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>fit_ms <span class="ot">&lt;-</span> <span class="fu">rsdc_estimate</span>(<span class="st">&quot;tvtp&quot;</span>, <span class="at">residuals =</span> y, <span class="at">N =</span> <span class="dv">2</span>, <span class="at">X =</span> X,</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>                        <span class="at">control =</span> <span class="fu">c</span>(ctrl, <span class="fu">list</span>(<span class="at">n_starts =</span> <span class="dv">3</span>)))</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>fit_ms<span class="sc">$</span>start_logliks            <span class="co"># one log-likelihood per start</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; [1] -827.1 -827.3 -827.7</span></span></code></pre></div>
+<p><strong>Uncertainty bands on the predicted correlation.</strong>
+<code>rsdc_corr_bands()</code> draws parameter vectors from the fitted
+sampling distribution, re-runs the filter for each, and returns
+pointwise quantile bands (one matrix per asset pair, with columns
+<code>fit</code>, <code>lower</code>, <code>upper</code>):</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Bands are drawn from the estimated sampling distribution, so they need a</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co"># covariance; skip gracefully if this quick fit did not produce one.</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(fit<span class="sc">$</span>vcov)) {</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  bands <span class="ot">&lt;-</span> <span class="fu">rsdc_corr_bands</span>(fit, <span class="at">B =</span> <span class="dv">100</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">head</span>(bands[[<span class="dv">1</span>]])</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>}</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;         fit  lower  upper</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; [1,] 0.6728 0.3116 0.8494</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; [2,] 0.5545 0.2683 0.7877</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; [3,] 0.3955 0.2320 0.6589</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; [4,] 0.2807 0.1745 0.7845</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; [5,] 0.2793 0.1736 0.3736</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; [6,] 0.2793 0.1738 0.8336</span></span></code></pre></div>
+<p><strong>Most likely regime path (Viterbi).</strong>
+<code>rsdc_viterbi()</code> returns the single most likely
+<em>joint</em> regime sequence, complementing the marginal smoothed
+probabilities:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">table</span>(<span class="fu">rsdc_viterbi</span>(fit))</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt;   1   2 </span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; 279  21</span></span></code></pre></div>
+<p><strong>Multi-step-ahead forecasts.</strong>
+<code>rsdc_forecast_ahead()</code> propagates the terminal filtered
+state through the Markov chain to forecast the regime distribution and
+the implied correlations <code>h</code> steps ahead (pass
+<code>X_future</code> for the time-varying case; here the last covariate
+row is held constant):</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>fa <span class="ot">&lt;-</span> <span class="fu">rsdc_forecast_ahead</span>(fit, <span class="at">horizon =</span> <span class="dv">5</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>fa<span class="sc">$</span>predicted_correlations</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;        [,1]</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; [1,] 0.8695</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; [2,] 0.8695</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; [3,] 0.8695</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; [4,] 0.8695</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; [5,] 0.8695</span></span></code></pre></div>
+<p><strong>Tidy output and plotting.</strong> <code>rsdc_fit</code>
+objects work with the generics <code>tidy()</code> /
+<code>glance()</code> / <code>augment()</code> and a
+<code>autoplot()</code> method:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>generics<span class="sc">::</span><span class="fu">tidy</span>(fit)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="co">#&gt;         term estimate std.error statistic   p.value</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; 1   b[g1,x1]  10.0000   5.82622     1.716 8.609e-02</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; 2   b[g1,x2]  -4.7439   4.36728    -1.086 2.774e-01</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; 3   b[g2,x1]   8.6512        NA        NA        NA</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; 4   b[g2,x2]   4.7218        NA        NA        NA</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; 5 rho[g1,12]   0.2793   0.05337     5.234 1.660e-07</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; 6 rho[g2,12]   0.8696   0.04686    18.557 7.133e-77</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>generics<span class="sc">::</span><span class="fu">glance</span>(fit)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt;   method n_regimes logLik  AIC  BIC df nobs</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; 1   tvtp         2 -827.1 1666 1688  6  300</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">autoplot</span>(fit)          <span class="co"># stacked smoothed regime probabilities</span></span></code></pre></div>
+<p><img role="img" aria-label="Stacked smoothed regime probabilities over time" src="data:image/png;base64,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0kv0yiuvhGiKsR+HADJ2/cA6EAABEFBKQIt9wJTmjXjGIaCoByhR2jWXN0aVnaKvuOIKWr9+vShFx44daePGjcYpkUaWuGIwC0wjtEgWBEAABHQlkKXRpBY4QetajSFnpkgAsfhp06YNTZ48mXhbjGuuuYY++eQT4lWgeXuMZs2ahWyI0RMoxhCY0asI9oEACICAIgJnpIVtEUBA0RAYY5o9ezbddttt1K1bN+H0fO2114rFnngm2LJlywxHsrCwUBWbeJ1IFnqOSEVaUZU8kQgIgAAIgIB2BPI07KpxOp2k1vsnIiKCEhIStANh85QVC6D27dvToUOHiCs3OTlZ7Av29ddfU69eveiSSy4xHEZuOGoGlw0We1STF9ICARAAAaMScKj8fpDLybqK3z1qvX/USke2z/ObdzmYM2eO5yXh6sIbnqenp4uP180QTn755RdauXIlTZgwIYRU1H9UsQDirFn8LFmyhPbu3UupqanUrl07Q4oftlUt1Zybm0sxUndpSQymwTNXBBAAARAwO4EijQQQc2GXEbXeP1pyZgH07LPPUs+ePam2tDI2B97jc8aMGXTmzBmaOXMmPfTQQ6qYwALon//8p3kFEG98esstt9CpU6fo0ksvFYAY0o033khLly6luDhrC4Ri9ACp8h8BiYAACIBAuAkUYr66uwp4FjeP8MiBt78aPnw4Pf300zRmzBgh6OR7wX4PHjyY+GO0oNixZdiwYdSjRw86cOAA/f7770IIbdiwgfbs2UMvvPCC0cqlsj3SOkDSJncIIAACIAAC5idQUKahE5DJ8URK/q79+vWj/Px8On78uLs0P/30k3vR40ceeYSOHTvmvscH7BLDiyL3799fTJJ644033P7BPFOcn+HAPrUc77fffhM9QjfffLNYYof9iZcvX04DBw6khx9+mH7++WcRX/7nP//5D915553Up08f0Tsl70gh3w/mW5EA4plfu3bton/84x/UtGlTkU+UNCzUuXNnevLJJ2nNmjXB5G2qZ5yREECmqjAYCwIgAAKVECiUejkQ/BPIzs6m1157Tbzf2R+Iw+rVq8U5iyIWKCxo2E9IFkE8G5yFCYuSLl260N/+9jd64oknaPPmzeL5ffv20fz588UxC5233npLjB6xjuCldFhb9O7dmyZNmiSe5/gswuTAgojTbNGiBV1//fUiPi/MHGpQ5APEKz+npaUJx2cZiJwxq7nGjRvLp5b9Lsa0ScvWLQoGAiBgLwKF0ktYi1Buwj3mucdGdmEpKCgQe3uymPFc3Pjxxx+nm266iT788EOBjXtw2AeYh89ef/114SvEw2b//ve/xX3u1WnVqlVAxHfddZd7FwkeSeK0Dx8+LBZbHjRoEF100UXEvkNsG+fB23HxdQ4sflgMffvtt3TDDTcEzCfQzYACiNUbA+EwZMgQGjduHG3atEkoNXaWYr+gWbNm0WeffRYoD/Pfk3pLnRBA5q9HlAAEQMD2BIpjYwn9PxeaAb/XL7vsMrHROTtAt23blt5//32x5RXH4t0etm/fLra94l4dOXDvDWsE9gVmtxgWPXK46qqr3KNF8jXf7+uuu859ifNv3bq1ED98sW7duuIe70DBfse8HA3rDbZDDjwbnfPXTAANHTqUdu7cKecnvlnx8ccz8J5gf/rTnzwvWe7YiXWALFenKBAIgID9CBQmJtuv0AFKzLPAZCdo7g3inh3uaeH1/dgfiGdCs2M0Cw4+lwMvgVOrVi3iITMOviNBfC9QkGeeyXF4pEkOntP/z549S9HSJCTuCfK8zltxVdXLJKdX2XeVPUBc8KoCG2f1AB8gq9cwygcCIGAHAkUaLixo9sllPOz09ttvi96cadOmCR9fdn9JSUmhhg0benV+sNMzT/nndQCTkpJo69at7rWDeIo9O03feuutITep5s2bC8dpXoiZ/X84sB8R91K1bNkypPQvyDk/yfDeX7wPmPzhdYDee+89euqpp8RO8OvWrRPKLFbqUrR0kFp1sYfytXRZUTgQAAEQsDCBQg0FkBWwsa/PfffdR88//7yYqcVl4unw7MTMvUIsPtauXUt9+/YV/kLcAcJOyqwL3nzzTfrhhx9oxIgRYthKDR7du3enyy+/XDhI84gUu988++yzNHHiRCHMQslDcdcNT0nLyMggVnbs/X3y5EmxQzx7bi9evNi9UWooxhj5WaeGC2cZudywDQRAAASsRAACqOraZF8gXrl51KhRYgYY7wPKM8DY+ZgFT/369Wn8+PFiRhinxmKJ/XSmTJkiBAq7zxw8eFAVXcC9TLzWIC/Fc/XVV4sOGdYgLMhkX6GqS+Q/RoRktKIFETp16iScoHh6XKNGjURhuYvr9ttvpwceeECoMf9ZmPsqC75ESfw8/tPP9MoH75q7MLAeBEAABGxO4MdrO9CgSy/XhEKiNFLw85+vF/4ymmQQ5kR51je/E1kDeIZVq1YJ5+k6deqIy+w6wz5BLIx4dphaIScnR0y1l/MJNd2AQ2By4ryxG3tbv/jii+6CszMSe4s/9thjQiHKca36jR4gq9YsygUCIGAnAoWSMy1CcAS4N8ZX/HBKvBjyvffeS/v37xcjQ7w+IOsGHjVSM/AWXGqJH7ZLkQBiz2/uKPK3wy1Pk1djRUY1IWmRVjGGwLTAijRBAARAQFcCDg19VhUNp+haWn0ymzdvnpgRxosaNmvWjNavX09fffVVhZlh+lijPBdFAoidobt16yaGuXguPoshdkTiMUKeAs/T4SwdpPIWk7q7y1uaFwoHAiAAAgYlUKChADJokTU3i52UFy5cKIbHeNr8d999Rx06dNA831AzUCSAOJM5c+aIwnGh2AGK5/Dzwke8mBEvUW314LR6AVE+EAABELABAUeMxWcth7EOebSIh8nMEhTPAuOVGrds2ULs7LR7927h3X3NNdeIfTvMUthQ7IQACoUengUBEAABYxBwRGv3grbrEJgxarb6VigWQLxM9dSpU8WGZ7fcckv1czL1EzwEhgACIAACIGB2AoXSNG4EEGACiobAHA6H2OtDyarQVsXqhLS3atWiXCAAAjYiUBgFAWSj6g5YVEUtIUFaOZN7fyZMmEBHjx4Vu7DyNTnwYkRXXnmlfGq9b0n8FCtbLsl6ZUeJQAAEQMBCBAp5Y+uSqrd4Cq7I5vql7FqzOrhiBngqpnuPAHeNdUuRAGKTn3vuOeJFiP76179WKMHAgQNp0aJFFa5b6YITAshK1YmygAAI2JSAQ3LUJewHL2q/+L23VW8FlhRA3PNT2aLRdtgMtbhcq18Mqrc/JAgCIAACIFAJgUIhgCq5GeJl/E4OEaDOjyvuAeLdXnlb+tWrV9P27dvFaow8BV7enVVnu/XNTmrVzjJzdW3qCwi5gQAIgIA5CBRgTTdzVJQOVioWQLzvV//+/cUGZ1dccYXYDDU7O5sGDx5M77zzDsVZfHnxEkkElUZEUhR6gnRolsgCBEAABLQh4NAmWaRqQgKKZoFxucaOHUs33HADHTlyhH799Vc6deoUbdq0iX744QeaNWuWCYtePZO5/8eFFUSrBw2xQQAEQMBgBAo1tAfjBBrC1SBpRQKI9/vaunUrTZ8+nS6++GJhBq/42L59e7E9xpdffqmBacZL0mnxXi7jEYdFIAACIKAugUI46qgL1MSpKRJA7P/Du7DyStC+Ye/evWJrDN/rVjtnB3D0AFmtVlEeEAABuxEoKMOEFqPU+ebNm8WIUrjsUewD9PTTT9OIESPElve9e/cm7hXi3V7fffddeuWVV2jNmjWiDNxD1LJlywrlOX36tBBQTZs2Jd44zV84dOgQHTt2zH2Lt71v0aKFOC8uLiaGFSHtys49T7ruN3L+F4PTRHucuCHiAARAAARAwE2gsFQ7AYQhMDfmKg927dpFrCVYP4RrHUHFAmjSpEliHaBp06YRfzzD6NGj3afjxo2j119/3X3OB9u2bSN+PiMjg2bPnk1Dhw4VDtVekaSTt956S2y4WrNmTXErPT1dCCBeifr++++nVq1aCYH0ySef0IwZM4QY8k1Dq3Nu2E5soqcVXqQLAiAAApoT4L/jDvQAac65qgzmzp1Lzz//vJhNXlVcLe8rFkCZmZmVrgPkaaC/NYHYSXrKlCnUpk0buvPOO0VPEu8nFuvjVPzbb78JcdWkSRPPJOnjjz+mjh070iOPPCKus+DauHEjderUySue1icYAtOaMNIHARAAAe0IFHnsYKBFLugBUkY1OTlZjAjxO51HdcIVFAugYKe5l5SUiJlj3JvDoX79+pSYmCi21GjWrJm73IWFhcTT6nl22dq1a6lbt27UqFEjcX/fvn2i90iO3K5dO+Lus0ACiIfM1Ajs+8Nl4IZdjD1k1ECKNEAABEAgLAQc8Re2cNLKAH5fqPX+YXHg21Ggld16pnvPPfe4s6tsgWV3BA0PFAugYG04efIksRO1p8pjh2oWO54C6PfffxeN5scffyTeZ4yV4bBhw4h7ik6cOEEpKSluE/iYp+MHCpy+WqG4uEgkVRQZPqWqVlmQDgiAAAjYlUBBXLzmRWeXDf6oEaKkfcvq1aunRlJIww8BzQUQV2BpaalX1qyQ4+O9GyI7QS1evJhq1aol4jZv3lwssMgCyDcNft5zM1avxM+f8AataoSsrCzJ1nO/Gkp1+PWghs1IAwRAAARAoCKB4sSkihdVvVIuRjh4lEON4NlxoEZ6SMObgOYCiGdy8Ywx7hKUh9G4d6Zhw4ZelvA2G7m5uW4BxH5A7HdUJjmssZjx7NHh48aNG3s973ui1iwxboBR53t+SjALzBczzkEABEDANASKfH54a2E4/2BX6/2jhX1I8wKBgOsA8dR1Hn6q6sPipbLATtHswLxs2TIRhf17uJdH7uk5ePAgFRUViRlmjz76qOg65DHBL774Qqw8zQsudu3alVauXCnisU0bNmygtm3bVpalBtfPDX05o2M0SBtJggAIgAAI6EHAoYMA0qMcyEMdAgF7gNgReefOnVXmNHDgQFq0aFGl8XgbjQkTJoghLhY0PCVeDmPGjKGpU6eKGWK33347jRo1Sjgds5/PCy+8IKL17NmT1q9fT4MGDSJ+/u677/byH5LT0uq7XLhAS9PgJTGHAAIgAAIgYE4CRRqv5n9+yThzwgmD1R999FEYcr2QZYTU21LpzL09e/aIXheOzlPRP/30UzFNnaezc68QL4T45ptvCvHTpUuXC6lWcsQ9RfIaP5VEEUNe+fn5Xk7Pcty8vDzh++Nvqr0cR+1vHoZLKHFRy207aFZWJt26+mu1s0B6IAACIAACOhD46oYeNK7eue2ctMguSkp0T7c/EU/zNkPI/8uF2Vhq2Zv8/gdqJaV5OgG7NOQVm1kjcS/M/PnzxcqNbBXP4OrcubNwcJ45cyYpEUBViR9Ol3t4PGd88TU51KhRQz7U9VtWiC5pbBcBBEAABEDAnASKNF7MVn5XmJOO/awO6AMk4+ApfTk5Oe5tKeTr/M3r+ng6KHves9qxMxoCyGp1ivKAAAjYh0AhJrLYp7IVlFSRAOIpfdzbM378eCGEOF0WReyYzP47PFXdykFW9c7IgB1mVkaAsoEACICA6Qk4NO4BMj0gmxVA8Rv9nXfeoX79+olFmXjD0+PHjwv/oJEjR9JDDz1kaWzldG4WGIbALF3NKBwIgIDFCTg0dmOQfyybBWN0tx5mMVUTOxULoMsuu4w2bdokPj///LPw0+Fd2a+66ipNDDNioiWSfxICCIAACICAOQk4MJPXq+Lihw33OrfbiWIBJIPhnp8zZ87QHXfcIXZm54UK2XHZykFW9a4wbtpmZb4oGwiAAAjoQcARKflxlumRkznymP/HYdUNHXJJ4EWKVc8whAQVC6Bff/2VbrrpJjH9nUXPbbfdRs8884zwCfrss8/ooosuCsEMczyKHiBz1BOsBAEQAAF/BMQQWJn31kz+4gV7Tf6xHOzzej83/peq1/mrrk1mEkCKu26GDx8uHKF5c1N5G4r33ntP9P58+OGH1WVkqvjyUkkQQKaqNhgLAiAAAl4ECi0+WuFVWJxUSUCRACosLBS+P88//7zXGj08Bf7hhx+mFStWVJmRqSOcH/oqiVCEy9RFhfEgAAIgYFUCDrgxWLVqgyqXojc6r7zMfj68qalv4K0y4APkSwXnIAACIAACRiPgOD+j12h2wZ7wEFAkgGJjYykjI4N4s9Iff/xRWMq9QgsXLqQ33njDvTp0eIqgX64l53eF1y9H5AQCIAACIKAWAYdaCSEdSxBQ7AQ9b9486t+/P3Xo0IEipG7E7t27k8vlEhuTWn0dILmmS9B9KqPANwiAAAiYjkCh6SyGwVoSUCyAGjZsSD/88AOtW7eOdu/eTdwrdM0114iPlgYaIW3Zs99FijrMjGAybAABEAABEPAh4Kh872+fmDjVmgCvJ7h3714xuzwpKUnr7Pymr1gA8dPc89O8eXNKS0tzJ8bT43nzUl4d2uqh5NyC0FYvJsoHAiAAApYkUFgm/5y1ZPFMU6gbb7yR2Lf46quvpieeeIJmz54t3Gz0LoBiAbR8+XK655573HuBeRo6cOBAWrRokeclSx3L/2UwBGapakVhQAAEbEagUFrDTusgL5uidT5mTf/777+no0eP0o4dO0QRrrvuOnrllVeMLYBGjx5NrNoefPBBatSokRf7cHVfeRmhw0kJZhDoQBlZgAAIgIA2BByl2i2CqI3F1ku1Y8eOtHHjRnfBTp8+7XeGuTuChgeKeoByc3OFYpsxY4Ythrp8ecuKHkNgvmRwDgIgAALmIFAcF0dyb76WFuuRh5b2a502L5sjd5ocOXKEXnrpJeJJVuEIirx62cenadOmdOjQoXDYaJg8XegBMkxdwBAQAAEQqA4BR0JCdaIjrsYEdu3aRX/+859p8uTJYVtKJ2APEO/+Li9+yP4/7Ovz9NNPE+8MHxMT48ZTr149atWqlfvcageyoi+xWsFQHhAAARCwCQFHQqJNSmr8YvJ6gv369aPXXnuNbr/99rAZHFAA3X///cQrPXuGsWPHep6KY8s7QZ9f/8dVoeS4AAIgAAIgYAYCevUAyT+YzcAkHDYeO3aMbr31VjFx6oYbbgiHCe48AwqgLVu2kOz/4n7Cz0FUVJSfq9a7hB4g69UpSgQCIGAPAkVx8fYoqMFLOWvWLOJN1Xv06OG2lPcVZWGkdwjoAxQnOY3Fx8dX+fEcDtO7AHrkJyt69ADpQRt5gAAIgID6BAqldxlC+An84x//EB0rpdKMPPkTDvHDJAIKIE9UvXr1ovz8fM9L4vjdd9+lwYMHV7huxQvoAbJiraJMIAACdiBQFBunSzGx2LQumFXJJOAQGM/V/+abb0RG3333HU2dOlX0Bsk5s3pbsmQJtWjRQr5kze/zXUAuuSvImqVEqUAABEDAsgQKMQRm2boNtmABBRBve/HYY49RcXGx2PiUV4P29PfhoS+eHv/UU08Fm785nju/BYZLl1UkzIEEVoIACICAmQjk6TQEVo73hGmaRUABVKdOHVq/fr0oTJ8+fWjhwoWUnJxsisLJ0/dDNZadwIulXe85uHRYRj1Ue/E8CIAACIBARQJnPZZuqXhXvStOp9O9fEyoqfKigQlYvyhUjJU+H1AAeT61bNkyOnv2rNi0jHdwveiii6ht27bUvXt3sTO8Z1wjHHv2VIVqT2TEOVcpDIGFShLPgwAIgEB4COTr5APEm4ar9f7htLQM9zbx3tZKy7yMmLZiAcRb12dkZFBmZialp6eLaWwnTpwQKzguXrzYyzfICAXl2WtqBNGYo88JIOwiowZRpAECIAAC+hMoYAGk/V6oFC31NKn1/tGa0j/TW2udhaHTVzwLbNSoUdS5c2c6fPgwbd++XczZ37p1K+3evZv+9a9/GbqQoRon+z674N4fKko8DwIgAAJhIZBnk/XqwgLXpJkqEkCFhYW0efNmevHFF907wXPPCA+BsZP06tWrTVr86pldAgFUPWCIDQIgAAIGIZAbaY8Few2C2xRmKBJA7IjFzsAshHwDOxuXlFh7hZzy85ugogfIt/ZxDgIgAALmIJCnsT+NTEEeMZDP8W1cAooEEI9nduvWjSZOnEi8iRmLoaKiIlq5ciW9+uqrxIsk2iGUogfIDtWMMoIACFiQQK4Fy4QihUZAkQDiLObMmSMcoDt06EC8b0ft2rXp5ptvpuuuu47+9re/hWaFwZ/21D2uaMV+4wYvFcwDARAAAfsQyPX8Q65lsdEFpCVdVdNW/Dbn1Z55c9RVq1YJx2fuFbrmmmuoS5cuqhpk9MRKo6IpxuJDfkavA9gHAiAAAtUlkFeqwxSw6hqF+GEloLgHiK10OBz0xx9/iJlgeXl5Ym8wXvTJ6sFzZU+XTotpWZ0pygcCIAACehLIlbZuQgABTwKKe4DMtg6QZyFDPvZwniuJjgk5OSQAAiAAAiCgH4HChETSy4fT8wezfiVETsEQUNwDZOd1gDzBlsYo1oyej+EYBEAABEAgTATyU2qEKWdka2QCigSQ3dcB8vRpgxO0kZszbAMBEACBigTykiCAKlLBFUUCyO7rAHk2EwyBedLAMQiAAAgYn0Cejpt4e/5gNj4Ze1uoSADZfR0gz9mTJZgGb+//MSg9CICA6QjkJyaZzmYYrD0BRQKIzbDzOkCe1QAB5EkDxyAAAiBgfAJ58Qm6GYkeIN1Qh5yRYo9eO68D5NmgS7ChXsiNDgmAAAiAgJ4EchPi9cwOeZmEgGIBJJcnJSWF0tPTxSk7R3/zzTdiZWj5mhzPqt9wgrZqzaJcIAACViWQFxtn1aKhXCEQUCyA/vWvf9EzzzxDvACibxg4cCAtWrTI97Jlzj3XdcAQmGWqFQUBARCwCYH8mFjdSurpM6pbpsgoKAKKBFBZWRlNnz6dXn75ZbrvvvsoKcnboSzCY6HAoKww+EOeQ2C8FQYCCIAACICAeQjk8gK2pZ5/yc1jOyzVjoCitzlvd3H69Gnq168f1ahh7/UUXPAB0q41ImUQAAEQ0IBAHv/dLi3RIGUkaWYCimaB8TT4e+65h2bOnEns92O3UE4R7iLDCdqNAgcgAAIgYAoCRTqOUni6TJgCjo2NVNQDxHwmTZpErVq1otmzZwsnaF4cUQ49evSgKVOmyKeW/nZhCMzS9YvCgQAIWI+AngLIevSsWyLFAqhPnz7UoEEDuvHGG6lWrVpeRFq3bu11buWTkqgLws/K5UTZQAAEQMAqBBwevfhalwmeRloTVi99RQIoPz+feDf4Xbt20ZVXXqle7iZMqdSj58uE5sNkEAABELAdAYftSowCKyGgqDsjWdpH5ZJLLiGHw57NyFPRYwhMSbNCHBAAARAwDoEi45gCSwxEQFEPENv73HPP0R133EGPP/44NWvWjBISLiwtXq9ePeEfZKByqWpKecQFCVQSKc0mQAABEAABEDANAQcW5zFNXelpqGIB9PDDD1NOTg799a9/rWCf1RdC9CywCz5AnjhwDAIgAAKGJ1BUduFHrOGNhYG6EVAsgDIzM6m8EhUdpWBtHF5HaMuWLdS0aVO6/PLLKy3gvn376PDhw9SpUyevXqZt27ZRcXGx+7mWLVtS7dq13edaHngWuwQ+QFqiRtogAAIgoDoBh7SYLwII+BJQ5APED8XFxRGvB+TvExMjrbIZILB4GTZsGO3du5cmTJhAixcv9hv7scceo7lz59KePXto6NChtGnTJhGvpKSExo8fL57jZ/lz9OhRv2lofRECSGvCSB8EQAAE1CVQpKMA8vzBrG4pkJraBKrsAWIxsnDhQho9ejQ1bNhQLIQ4atQoWrFiBV1xxRVifaDevXsHtGvWrFlinaA2bdrQnXfeSSNGjKBbbrmFYmMv7M+yY8cOOnXqFM2fP1+kxb1EH330EXXo0IEOHjxIjRo1omnTpgXMR6ubnp2n8AHSijLSBQEQAAH1CZRGRJILqkR9sBZIMaAA+u2338RQFO/1xXuAcXjggQeE+OGFEVkcDRgwgNavX08sbvwF7r05cuSIewf5+vXrU2JioujBYWdqOVx11VU0b948+VT4GxUVnfPdZztYAH355ZdiGKxXr14iDXdkPweew2V+biu+xMN+paWl7vhO9xEOQAAEQAAEjE7AkZCoq4kuacsNtd4//O717CjQtSA2yCygAJo4cSK1bduWli5dKvYAY9+cBQsW0BtvvCF6hJgP98688847xLvF+wsnT54Um6d6bpiamppK2dnZYjaZ/AyvLC3PLONnuCeIh7048NAZiy0WWQcOHKA333yT3nvvPapbt678eIVvTl+tUOS84Hvk8BBDaqWPdEAABEAABLQh4Ii7MNKgTQ7eqRZJy8Vku1zeF4M8Y/9anmWNoA2BgAKIfXeeeOIJ9waoq1atIhYyPIwlhz//+c+0fPly+bTCN1egZw8KR+BeIfYl8hdY4LDwYp8hdoTmMHLkSDFsJu9Cz+qae4Puvfdef0mIa2lpaZXeq84Ndt5OiLsw5T8iLq46jyMuCIAACIBAGAk4E5N0zT1B6nFKq5mqa57ILDgCAQUQv/zZ70cO//3vf0WPkOdWGLw4YmVihp+rU6cOFRQUiC5BdqTmwL0znumKi9I/v/76Kz355JP06KOP0g033CBfFsNl3NsjC6AmTZrQ8ePH3ff9HURHByyav0f8XhM9V5Eem6FiHSC/nHARBEAABIxIwFHJj22tbI2UlkpR6/2jlY1I9xyBgLPAeI+vtWvXipjsj/PVV1+Rr8PzmjVr6Oqrr66UJzeEjh070rJly0QcTo8FlCyieAiN02axxTPEJk+e7CV++CF+Zs6cOeJ53o1+9erV1L17d3Gu9z+YBaY3ceQHAiAAAsETKI7zP9oQfIp40ioEAnaT8GyvcePGkdPppJ07d4rv4cOHi7Kzn8706dNp48aNVc7OGjt2rHv6O/v6sAO1HMaMGUNTp04VjtRnz54lXnBRDrzOz5IlS4gXWuQZYDwsxjPF2Am6Xbt2cjRdv0ukIUAEEAABEAABcxDQ2wfIHFRgJRMIKIBYcJw5c4bef/994QfEYkSeudW3b18hirhn5vrrrw9Ik/cR+/jjj4kFTs2aNb3irly5UpyzgzMLJX8hJSWFXnzxRTEFn32K5KE0f3G1uFbusZMwBJAWhJEmCIAACGhDoDhWX79Nz2VTtCkRUlWLQEABxJnw4oT88Q1vvfUWtWjRolpT9HzFj2+aVZ3z9PlwBwigcNcA8gcBEAAB5QSKYvSdBabcMsQMN4EqBVBlBrZq1aqyW5a77qnoXRgCs1z9okAgAALWJVAUG3inArVLjjUX1SaqXXoBnaC1y9a8KaMHyLx1B8tBAATsR6AoGj1A9qt1ZSWGAFLAqZwu9AGVKIiPKCAAAiAAAsYg4IgJeqDDGAWAFZoRgABSgPaC/CHCEJgCYIgCAiAAAgYhUKTSmnBKi+P5vlD6DOKFhwAEUDW5l3jMCKvmo4gOAiAAAiCgM4GiKPQA6YzcNNlBACmoKk+nNnV2eFGQKaKAAAiAAAiETKBIWjoFAQT8EYAA8kclwDX4AAWAg1sgAAIgYDACDt23L8IgmMGaQKXmQABViubCDc/m7LxwGUcgAAIgAAIGJ4AeIINXUBjNgwBSAt9j7R8MgSkBhjggAAIgYAwCRR5/v/WwyPMHsx75IY/gCUAAKWJ3oUkXK4qPSCAAAiAAAkYg4JD2n0QAAX8E0DL8UQlwzenpER0gHm6BAAiAAAiEn0ARZu6GvxIMagEEkIKK8dQ8EEAKgCEKCIAACBiEgENnOzzfFzpnjeyqSQACSAGwCwNgRBBACoAhCgiAAAgYhECRQeyAGcYjAAFUzTopLvOUQ9V8GNFBAARAAAR0JaB3D5CuhUNmIRGAAFKAz1PyOMvKFDyBKCAAAiAAAkYg4ND5R6vn+8II5YcNlROAAKqcjd87GALziwUXQQAEQMCQBIrK8aPVkBVjAKMggBRUgq+id+m8uZ4CExEFBEAABEDAD4HCUn0FUDn5vjH8GIVLhiAAARRENThj44J4Co+AAAiAAAjoSaA4Lo4ccFvQE7mp8oIAUlBdvooeAkgBNEQBARAAgTATyK5dN8wWIHsjE4AAUlA75T4LabniYhQ8hSggAAIgAALhJJBVq7bu2WMATHfkQWcIARQEOmcMhsCCwIZHQAAEQEBXAtmpqbrmh8zMRQACKIj6csaiBygIbHgEBEAABHQlkJVcQ9f8kJm5CEAABVFfrpjYIJ7CIyAAAiAAAnoSyEpM1DM7kRe2wtAdedAZQgApQOc7plscgx4gBdgQBQRAAATCSiArLj6s+SNzYxOINrZ5wVtXUFAQ/MMeT5ZLct5VUuJxhag4MsrrHCcgAAIgAALGI3CK/1aX+v6E1dZOp8tJar1/IiIiKDEMvVjaEjJO6pYVQFFR6okUboSewQUfIE8cOAYBEAABQxLIipJecaUuXW3j94Va7x/fd4+uBbFBZpYVQPHx6nR9+mvMJfABssF/DRQRBEDA7ATOROrv5REdHUNqvX/Mzt/o9uvfOoxOxI99vh2oTqmBI4AACIAACBibwOmwrALt+8YwNiM7WwcBpKD2fZuzM1q94TUF2SMKCIAACIBAEASyXN7+m0EkgUcsTAACKIjKdfK4MgIIgAAIgIBhCeTVqEEuzEk3bP0YwTAIIAW1UGEvMOwGr4AaooAACIBA+AhkhWkfMN8Rg/ARQM5VEYAAqoqQn/tOFWeY+Ukel0AABEAABEIkkF2rVogp4HGrE4AAUlDDvr2oGAJTAA1RQAAEQCCMBHKSksOSu+/7IixGIFNFBCCAFGHyjuQMw9RKbwtwBgIgAAIgEIhAfnxCoNu4BwIEARREI3BhCCwIangEBEAABPQjkIdtMPSDbdKcIIAUVFy5z0rQ6AFSAA1RQAAEQCCMBPJiw7NpNZygw1jp1cwaAqiawDg6BFAQ0PAICIAACOhIIA+bVutI25xZQQApqDfeENUzOCOAzZMHjkEABEDAaATysGK/0arEcPbgTR5ElaAHKAhoeAQEQAAEdCSQxzvBhyF4/1wOgwHIUjEBCCAFqHwbtNPHJ0hBEogCAiAAAiCgI4G8yAgdc0NWZiQAARRErUEABQENj4AACICAjgTyKDwCyHfnAB2LjKyqSQACSAEw3x6gYvQAKaCGKCAAAiAQPgK54csaOZuEAARQEBXlDNMviyBMxSMgAAIgYEsC+WW+P11tiQGFDkAAAigAHPmW738jp3wD3yAAAiAAAoYkkFtaGha7fCYNh8UGZKqMAASQAk6+0+BdCp5BFBAAARAAgfAQKJPcFPLDJIDCU2LkGgwBCKAgqBUH8QweAQEQAAEQ0IdAQXJ4NkLVp3TIRS0CEEBKSPo4PWMITAk0xAEBEACB8BDIT04JT8bI1VQEIICCqC4nBnmDoIZHQAAEQEAfAnk1auiTEXIxNQEIIAXVV8EJ2veCgjQQBQRAAARAQB8CeYmJ+mTkJxe8HvxAMeglCKAgKqa4vCyIp/AICIAACICAHgTyE5P0yAZ5mJwABJCCCvSdBebE+hIKqCEKCIAACISHQF58QngyRq6mIgABpKC6yn2doOEDpIAaooAACIBAeAjkxcWFJ2MpV2yFETb01c5YNwF0+vRp+uqrr2jPnj0BjeT7X3/9NXF8z1BcXEzr16+nDRs2kMsV3pV4nGUYAvOsGxyDAAiAgJEIFMSGTwAZiQNsCUxAFwG0bds2GjZsGO3du5cmTJhAixcv9mvVzJkzafr06cTxhw8fTocOHRLxHA4HDR06lNasWUMLFiwQafgOS/lNUKWLvk5tfF4SFaVS6kgGBEAABEBATQJ5MTFqJoe0LEpAFwE0a9YsmjJlCj344IM0b948euedd8jp9F5N5+DBg7Ru3Tpxf+LEiTRo0CD64IMPBPaPP/6YOnbsSH//+99p9uzZVFhYSBs3bgxrlTjxCyOs/JE5CIAACPgj8EeTprQrIYyzwHx/MfszEtcMQSBaaytKSkroyJEjlJ6eLrKqX78+JUpTFI8ePUrNmjVzZ79//34RJzLynCZr164dLV++XNzft28fZWRkuOPyvV27dlGnTp3c13wPioqKfC8Fdc49TSV+llTPl1YaTXQUBpUmHgIBEAABEFCXwJarr6GZbdrRD8WSi0SR9w9sdXMKnBq/89R6/0RI/qdxYfRnClxS89/VXACdPHmSkpKSiCtSDqmpqZSdne0lgI4fP058XQ4pKSmUlZUlTk+cOEF8Lgc+ZlEVKJw5cybQ7Wrduzgygp5ofLHXM/8b/BfKOPIHxZeE1x/JyyicgAAIgIAdCEjvE+5oKZV+MLsio+hEcg3aVrsudZOu8SecIbmslNR6/0RJrhb16tULZ3EsnbfmAogrsNSnB4UVcnx8vBdY33gcJyHh3FTGQPe8EvE4SUtL8zgL/pCdsS+tWZOuvthbAIkU01sHn7DJnszLyxM9d1wXdg7cHrhdsqi3c0B7OFf7aA/nOIS7PTSQzGhrgP+QarcHz44DAxTPciZoLoDq1KlDBQUFxLO45K487v1p2LChF0wWLD///LP7Gsdp0ICbNVHdunVFj5F8k+81btxYPvX7HR2tTtG4AfKwnFrp+TXWBBeZAYsfu3PgqkJ7OMcA7eHcf1y0B7QHzz/h+H/hScPYx5o7QfMLkx2Yly1bJkisXbuWatWqJT58gZ2feby0ffv2tGPHDjp8+DBx78/nn39OHTp0EM907dqVVq5cKeKxwuap8G3bGkHvC/PwDwiAAAiAAAiAgMkIqNNNUkWhx44d657+zr+WJk2a5H5izJgxNHXqVGrTpg2NGjWKRowYQbVr16ZLLrmEBg8eLOL17NlTrAHEM8P4+bvvvtvLf8idGA5AAARAAARAAARAQAGBCGmWk26T9s6ePUs1JX+aQIEXOeThsmRplpVv4HFm9r/QcxgmMzNT+L7UsPnuwjk5OcLvRU/2vvVvhHN2yGf/H7QHtAduj2gP5/5X4u/DOQ7cHvjd5e/9dS4G/jUSAV16gOR1Wt1rAAAIwklEQVQCVyV+OF6MtIAVf/wFu790/DHBNRAAARAAARAAgeoT0NwHqPom4QkQAAEQAAEQAAEQ0JYABJC2fJE6CIAACIAACICAAQlAABmwUmASCIAACIAACICAtgQggLTli9RBAARAAARAAAQMSAACyICVApNAAARAAARAAAS0JQABpC1fpA4CIAACIAACIGBAArquA2TA8sMkEAABEAABEAABGxJAD5ANKx1FBgEQAAEQAAG7E4AAsnsLQPlBAARAAARAwIYEIIBsWOkoMgiAAAiAAAjYnQAEkN1bAMoPAiAAAiAAAjYkAAFkw0pHkUEABEAABEDA7gSinpWC3SFUVv7Tp0/TunXrqLS0lOrWrVtZNFy3IIHdu3dTfn4+eW7gG6g97Nmzh7Zu3UqpqamUmJhoQSL2LJLL5aIff/yRsrKyqH79+hQREeEGgfbgRmGbg6KiIlq/fj1x3derV48iIy/0IaA9mK8ZQABVUmfbtm2jRx55RLwA586dS/Hx8XTllVdWEhuXrUTgwIEDou4vvfRSatGihShaoPYwc+ZMWrJkCTmdTvr3v/9NXbp0EULISkzsWJYTJ07Q/fffL0TPzp07if8O3HrrrRQdHU1oD/ZrEadOnRLtISkpib7//ntatWoVZWRk4O+DmZtCOYJfAvfdd1/5Tz/9JO5JfwjLpT985cXFxX7j4qJ1CEhCprxv377lgwYNKl+xYoW7YJW1B0kslffv379c6iUUcT/88MPyl156yf0cDsxL4NVXXy1/++233QV45plnyj///HNxjvbgxmKbA/6//cEHH4jylpSUlN98883lBw8eRHswcQu40H9nZhWnsu1S46YjR45Qenq6SJm7vnlY4+jRoyrnhOSMRiAhIYGkl57o+ZGHOwK1h/3794t2IneFt2vXjnbt2mW0YsGeIAiMHj2ahgwZ4n4yJyeHHA4HoT24kdjq4O6776bBgweLMnMPILtGpKWloT2YuBVEm9h2zUw/efIkcTen/ALkjNi3Izs7m5o1a6ZZvkg4/ATkLm22RPphIwwK1B6OHz/uNdyVkpIi/EXCXxJYECqB2NhYdxKrV68WP4puuukmQntwY7HlweTJk4nbw5gxY8QP42PHjlX6vsDfB2M3EfQA+amfqKgooe49b/GvPvYDQrAfgUDtwfcetxPuRUKwDoFly5bRnDlzaMaMGZScnEy+dc4llf8++N5De7BOO5BL8txzz9FHH31E3C7WrFmD9iCDMeE3BJCfSqtTpw4VFBSQ5PPjvsu9Pw0bNnSf48A+BAK1B+4C57YhBz5u0KCBfIpvkxOYP38+LVq0iF577TW65JJLRGnQHkxeqUGaz47wPBuQw8UXX0zdunWjzZs3E9pDkEAN8BgEkJ9K4FkeHTt2FAqfb69du5Zq1aolPn6i45LFCQRqD+3bt6cdO3bQ4cOHRS+A5CRLHTp0sDgRexRPcoKn//73v/TGG2+IKfByqdEeZBL2+ublEN566y1RaJ4OzzPBmjdvLmYFVva+wN8HY7cR7AZfSf388ccfNGHCBNG9yQ6ukyZNopYtW1YSG5etRoDH+Tt16kTs88EhUHv44osvRA9B7dq1RS/BlClTxB9FqzGxW3kGDBhAmZmZXr6Ad9xxBz388MNoD3ZrDFJ5eV2wadOmickw7ADdtWtXGjZsmHhH4O+DORsEBFAV9Xb27FmvxfCqiI7bFidQWXvgBfN4yJR9RBDsQwDtwT51LZe0sLBQ+IPKMz/l6/yN9uBJw/jHEEDGryNYCAIgAAIgAAIgoDIB+ACpDBTJgQAIgAAIgAAIGJ8ABJDx6wgWggAIgAAIgAAIqEwAAkhloEgOBEAABEAABEDA+AQggIxfR7AQBEAABEAABEBAZQLYCkNloEgOBMxC4NNPPxVrGFVmb6tWrUja6JV4Wr+0+Se2gakMFK6DAAiYkgAEkCmrDUaDQOgEfv31V7HIJ6eUl5dHvNAbL9xWo0YNkTjvhdenTx8hgHjNE+yDFzpzpAACIGAcApgGb5y6gCUgEDYCW7dupWuvvZb4u23btmGzAxmDAAiAgF4E4AOkF2nkAwImJMCbeY4cOZJ2794trH/99dfp66+/prlz54reId4Re//+/XTw4EEaN24cDRw4kP7v//7Pq6Q//fSTSCMjI4MeeeQR4t2zEUAABEAg3AQggMJdA8gfBAxMoKysTOx/dPToUWHlV199RcOHDyfe86xnz5703Xff0W233Ub9+vWjlJQUuuKKK+iuu+6iLVu2iPirV6+mzp07i20EWBxt3LiR0tPTIYIMXOcwDQTsQgA+QHapaZQTBFQikJSUREuWLBH7nTVu3Jhuv/12mjFjBj366KMih2+//ZaWLl0qhtQef/xxsZ/ahx9+KO5xb1K7du3opZdeIu5NQgABEACBcBGAAAoXeeQLAiYl0KZNG/dmr5dddpkoRe/evd2lSUtLoxMnToi90bZv304NGjSgJ554wn0/KiqKNm/e7D7HAQiAAAiEgwAEUDioI08QMDGBOnXqVLCeh798Q25uLvEQGm8Q67lxZK9evahWrVq+0XEOAiAAAroSgADSFTcyAwH7EOCeIBZGDRs2FENecsnZiTomJkY+xTcIgAAIhIUAnKDDgh2ZgoA9CPAssfnz59OyZcuotLRUrDvUt29fOn36tD0AoJQgAAKGJYAeIMNWDQwDAfMTmDx5spgBNmDAAOE3VL9+fRo/fryYLm/+0qEEIAACZiaAhRDNXHuwHQRMQsDlclFmZiY1atTIJBbDTBAAAasTgACyeg2jfCAAAiAAAiAAAhUIwAeoAhJcAAEQAAEQAAEQsDoBCCCr1zDKBwIgAAIgAAIgUIEABFAFJLgAAiAAAiAAAiBgdQIQQFavYZQPBEAABEAABECgAgEIoApIcAEEQAAEQAAEQMDqBCCArF7DKB8IgAAIgAAIgEAFAhBAFZDgAgiAAAiAAAiAgNUJQABZvYZRPhAAARAAARAAgQoE/h/ZXN3Vb3SSEAAAAABJRU5ErkJggg==" alt="Stacked smoothed regime probabilities over time" /></p>
+</div>
+<div id="more-than-three-regimes" class="section level2">
+<h2>More than three regimes</h2>
+<p><code>N &gt;= 4</code> is supported for <code>&quot;noX&quot;</code> and
+<code>&quot;tvtp&quot;</code>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>fit4 <span class="ot">&lt;-</span> <span class="fu">rsdc_estimate</span>(<span class="st">&quot;noX&quot;</span>, <span class="at">residuals =</span> y, <span class="at">N =</span> <span class="dv">4</span>,</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>                      <span class="at">control =</span> <span class="fu">list</span>(<span class="at">itermax =</span> <span class="dv">20</span>, <span class="at">NP =</span> <span class="dv">60</span>, <span class="at">seed =</span> <span class="dv">1</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="fu">dim</span>(fit4<span class="sc">$</span>transition_matrix)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; [1] 4 4</span></span></code></pre></div>
+</div>
+<div id="validation-parameter-recovery" class="section level2">
+<h2>Validation: parameter recovery</h2>
+<p>Because the data above were simulated with known regime correlations
+(<code>rho = c(0.2, 0.8)</code>), we can check that the estimator
+recovers them — the fitted <code>tvtp(N = 2)</code> correlations should
+be close to the truth:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">true =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.8</span>),</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>      <span class="at">estimated =</span> <span class="fu">sort</span>(<span class="fu">as.numeric</span>(fit<span class="sc">$</span>correlations)))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt;             [,1]   [,2]</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; true      0.2000 0.8000</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; estimated 0.2793 0.8696</span></span></code></pre></div>
+<p>A full Monte-Carlo study (five model variants, <span class="math inline">\(M = 100\)</span> replications, <span class="math inline">\(T\)</span> up to <span class="math inline">\(2000\)</span>, <span class="math inline">\(K\)</span> up to <span class="math inline">\(5\)</span>, reporting bias/RMSE and the value of
+the multi-start protocol) ships with the package in
+<code>inst/simulation/run_mc_recovery_study.R</code> and can be run from
+the package root with
+<code>source(system.file(&quot;simulation&quot;, &quot;run_mc_recovery_study.R&quot;, package = &quot;RSDC&quot;))</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
